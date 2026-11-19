@@ -274,9 +274,6 @@
     INTERCONNECT_QCOM = true;
     INTERCONNECT_QCOM_X1E80100 = true;
 
-    CRYPTO_DEV_QCE = true;
-    CRYPTO_DEV_QCOM_RNG = true;
-
     DMA_CMA = true;
     CMA_SIZE_MBYTES = 128;
 

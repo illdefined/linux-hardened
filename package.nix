@@ -80,7 +80,7 @@ in stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "linux-hardened";
-  version = "7.2.10-hardened1";
+  version = "7.3.5-hardened1";
 
   modDirVersion = lib.versions.pad 3 finalAttrs.version;
 
@@ -88,7 +88,7 @@ in stdenv.mkDerivation (finalAttrs: {
     owner = "anthraxx";
     repo = "linux-hardened";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3VYkwQNVp42HjQDPCAch3qPFDZgkh3i8CjC8wUwZses=";
+    hash = "sha256-VG+1siOVXWTRGqAhf4PqKg/oVuGcyf4H58GBYJf0i3s=";
   };
 
   strictDeps = true;
@@ -125,10 +125,6 @@ in stdenv.mkDerivation (finalAttrs: {
     clang = llvmPackages.clangNoLibc;
     inherit (clang) cc;
     version = lib.versions.major cc.version;
-
-    rust-bindgen-unwrapped = pkgsBuildHost.rust-bindgen-unwrapped.override {
-      inherit clang;
-    };
 
     resource-dir = pkgsBuildBuild.runCommand "clang-resources" { } ''
       mkdir -p "$out"
@@ -209,7 +205,7 @@ in stdenv.mkDerivation (finalAttrs: {
     RUSTDOC = lib.getExe' pkgsBuildHost.rustPackages.rustc-unwrapped "rustdoc";
     RUSTFMT = lib.getExe pkgsBuildHost.rustPackages.rustfmt;
     CLIPPY_DRIVER = lib.getExe' pkgsBuildHost.rustPackages.clippy "clippy-driver";
-    BINDGEN = lib.getExe rust-bindgen-unwrapped;
+    BINDGEN = lib.getExe pkgsBuildHost.rust-bindgen-unwrapped;
     PAHOLE = lib.getExe' pkgsBuildHost.pahole "pahole";
 
     PKG_CONFIG = lib.getExe pkgsBuildHost.pkg-config;

@@ -583,7 +583,7 @@
 
     PROC_FS = true;
     PROC_KCORE = false;
-    PROC_SYSCTL = true;
+    SYSCTL = true;
     PROC_PAGE_MONITOR = true;
     SYSFS = true;
     TMPFS = true;
