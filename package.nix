@@ -217,7 +217,6 @@ in stdenv.mkDerivation (finalAttrs: {
     KCFLAGS = lib.optionals (targetTune != null) [
       "-mtune=${targetTune}"
     ] ++ map (flag: "-mllvm=${flag}") [
-        "--enable-gvn-hoist"
         "--enable-ipra"
         "--enable-merge-functions"
 
