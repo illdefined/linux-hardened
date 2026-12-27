@@ -80,7 +80,7 @@ in stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "linux-hardened";
-  version = "7.3.9-hardened1";
+  version = "7.3.10-hardened1";
 
   modDirVersion = lib.versions.pad 3 finalAttrs.version;
 
@@ -88,7 +88,7 @@ in stdenv.mkDerivation (finalAttrs: {
     owner = "anthraxx";
     repo = "linux-hardened";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Oqsx+FY3lxy1eV7Tg6vTnxpe9NuONjOBG6iEQ5M9BU0=";
+    hash = "sha256-a9XULJA1N6TTPzU4+HYRerQCujfaIuR6TY/5dduaeEA=";
   };
 
   strictDeps = true;
